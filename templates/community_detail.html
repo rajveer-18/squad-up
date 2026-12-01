@@ -1,0 +1,28 @@
+{% extends 'base_portal.html' %}
+{% block title %}{{ community.name }}{% endblock %}
+{% block content %}
+    <h1>{{ community.name }}</h1>
+    <p class="muted">{{ community.sport }} | {{ community.location or 'Location not set' }} |
+       Created by {{ community.creator.username }}</p>
+    {% if community.description %}<p style="margin-top: 10px;">{{ community.description }}</p>{% endif %}
+
+    <h2>Members ({{ community.members|length }} / {{ community.max_players }})</h2>
+    <p>{% for m in community.members %}{{ m.user.username }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+
+    <h2>Group Chat</h2>
+    <div class="chat" id="chat-box">
+        {% for msg in messages %}
+        <div class="msg"><b>{{ msg.user.username }}</b> <small>{{ msg.created_at.strftime('%d %b %Y, %I:%M %p') }}</small><br>{{ msg.text }}</div>
+        {% else %}
+        <p class="muted">No messages yet. Start the conversation!</p>
+        {% endfor %}
+    </div>
+    {% if member %}
+    <form method="POST" class="row">
+        <input type="text" name="text" id="chat-input" placeholder="Type a message..." style="flex: 1; padding: 10px; border-radius: 6px; border: none;">
+        <button type="submit" class="btn green">Send</button>
+    </form>
+    {% else %}
+    <p class="muted">Join this community to send messages.</p>
+    {% endif %}
+{% endblock %}

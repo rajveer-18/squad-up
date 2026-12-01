@@ -1,0 +1,25 @@
+{% extends 'base_portal.html' %}
+{% block title %}Favourites{% endblock %}
+{% block content %}
+    <h1>Favourite Turfs</h1>
+    {% if favs %}
+    <div class="grid">
+        {% for f in favs %}
+        <div class="card">
+            <div class="card-photo" style="background-image: url('{{ turf_photo(f.turf) }}');"></div>
+            <h3>{{ f.turf.name }}</h3>
+            <p><b>Location:</b> {{ f.turf.location }}</p>
+            <p><b>Price per Hour:</b> Rs.{{ f.turf.price_per_hour }}</p>
+            <div class="row">
+                <a href="{{ url_for('book_turf', turf_id=f.turf.id) }}" class="btn">Book</a>
+                <form method="POST" action="{{ url_for('toggle_favourite', turf_id=f.turf.id) }}">
+                    <button type="submit" class="btn grey">Remove</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">No favourites yet. Add turfs from <a href="{{ url_for('search_turfs') }}" style="color:#8fdc8f;">Book a Turf</a>.</p>
+    {% endif %}
+{% endblock %}

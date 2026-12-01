@@ -1,0 +1,18 @@
+{% extends 'base_portal.html' %}
+{% block title %}Help & Support{% endblock %}
+{% block content %}
+    <h1>Help &amp; Support</h1>
+    <h2>Frequently Asked Questions</h2>
+    <div class="card dark" style="margin-bottom: 10px;"><h3>How do I book a turf?</h3><p>Open "Book a Turf", choose a turf, tick the free slots and click Confirm Booking.</p></div>
+    <div class="card dark" style="margin-bottom: 10px;"><h3>How do I find teammates?</h3><p>Open "Join Community" to join an existing team, or create your own community.</p></div>
+    <div class="card dark" style="margin-bottom: 10px;"><h3>Where can I see my bookings?</h3><p>All your bookings are listed in "History".</p></div>
+
+    <h2>Contact Support</h2>
+    <form method="POST" class="box">
+        <label for="subject">Subject:</label>
+        <input type="text" id="subject" name="subject" required>
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" required></textarea>
+        <button type="submit" class="btn green">Send Request</button>
+    </form>
+{% endblock %}

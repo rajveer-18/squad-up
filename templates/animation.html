@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="animation-container">
+        <img class="bg" src="/static/turf-bg.jpg" alt="Background Image">
+        <div class="football-wrapper">
+            <div class="football"></div>
+        </div>
+    </div>
+
+    <div class="squad-up"> 
+        <h1>SQUAD UP!!</h1>
+    </div>
+
+    <script>
+        // Tell the server that the animation has been seen, so "/" opens the home page next time
+        fetch('/set_animation_seen', { method: 'POST' });
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

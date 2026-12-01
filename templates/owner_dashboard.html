@@ -1,0 +1,66 @@
+{% extends 'base_portal.html' %}
+{% block title %}Owner Dashboard{% endblock %}
+{% block content %}
+    <h1>Welcome to your Owner Dashboard</h1>
+    <div class="stats">
+        <div class="stat"><b>{{ stats.turfs }}</b>My turfs</div>
+        <div class="stat"><b>{{ stats.pending }}</b>Pending requests</div>
+        <div class="stat"><b>{{ stats.approved }}</b>Approved bookings</div>
+        <div class="stat"><b>Rs.{{ stats.earnings }}</b>Total earnings</div>
+    </div>
+
+    <h2>Booking Requests</h2>
+    {% if recent %}
+    <table class="data" id="owner-bookings-table">
+        <thead><tr><th>Player</th><th>Turf</th><th>Date</th><th>Slot</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+        {% for b in recent %}
+        <tr>
+            <td>{{ b.user.username }}<br><small class="muted">{{ b.user.email }}</small></td>
+            <td>{{ b.turf.name }}</td>
+            <td>{{ b.date.strftime('%d-%m-%Y') }}</td>
+            <td>{{ b.slot_time }}</td>
+            <td>Rs.{{ b.turf.price_per_hour }}</td>
+            <td><span class="status {{ b.status }}">{{ 'Approved' if b.status == 'Confirmed' else b.status }}</span></td>
+            <td>
+                {% if b.status == 'Pending' %}
+                <form method="POST" action="{{ url_for('approve_booking', booking_id=b.id) }}">
+                    <button type="submit" class="btn green">Approve</button>
+                </form>
+                <form method="POST" action="{{ url_for('reject_booking', booking_id=b.id) }}">
+                    <button type="submit" class="btn red">Reject</button>
+                </form>
+                {% else %}
+                <span class="muted">Done</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% if stats.pending == 0 %}
+    <p class="muted" style="margin-top: 10px;">No pending requests right now. When a player books a slot, the request appears here with Approve and Reject buttons.</p>
+    {% endif %}
+    <p style="margin-top: 10px;"><a href="{{ url_for('owner_requests', status='All') }}" style="color:#8fdc8f;">View all booking requests &rarr;</a></p>
+    {% else %}
+    <p class="muted">No bookings yet. When a player books one of your turfs, the request appears here with Approve and Reject buttons.</p>
+    {% endif %}
+
+    <h2>Your Turfs</h2>
+    {% if turfs %}
+    <div class="grid">
+        {% for turf in turfs %}
+        <div class="card">
+            <div class="card-photo" style="background-image: url('{{ turf_photo(turf) }}');"></div>
+            <h3>{{ turf.name }}</h3>
+            <p><b>Location:</b> {{ turf.location }}</p>
+            <p><b>Price per Hour:</b> ${{ turf.price_per_hour }}</p>
+            <p>{{ turf.description }}</p>
+            <a href="{{ url_for('turf_details', turf_id=turf.id) }}" class="btn">View Slots</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">No turfs found. <a href="{{ url_for('add_turf') }}" style="color:#8fdc8f;">Add your first turf</a></p>
+    {% endif %}
+{% endblock %}

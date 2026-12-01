@@ -1,0 +1,58 @@
+{% extends 'base_portal.html' %}
+{% block title %}Player Dashboard{% endblock %}
+{% block content %}
+    <h1>Welcome to your Player Dashboard</h1>
+    <div class="stats">
+        <div class="stat"><b>{{ turfs|length }}</b>Turfs available</div>
+        <div class="stat"><b>{{ current_user.bookings|length }}</b>My bookings</div>
+        <div class="stat"><b>{{ current_user.memberships|length }}</b>Communities joined</div>
+        <div class="stat"><b>{{ unread_count }}</b>Unread notifications</div>
+    </div>
+
+    <h2>My Bookings</h2>
+    {% if my_bookings %}
+    <table class="data" id="my-bookings-table">
+        <thead><tr><th>Turf</th><th>Date</th><th>Slot</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+        {% for b in my_bookings %}
+        <tr>
+            <td>{{ b.turf.name }}<br><small class="muted">{{ b.turf.location }}</small></td>
+            <td>{{ b.date.strftime('%d-%m-%Y') }}</td>
+            <td>{{ b.slot_time }}</td>
+            <td>Rs.{{ b.turf.price_per_hour }}</td>
+            <td><span class="status {{ b.status }}">{% if b.status == 'Pending' %}Pending Approval{% elif b.status == 'Confirmed' %}Approved{% else %}{{ b.status }}{% endif %}</span></td>
+            <td>
+                {% if b.status == 'Pending' %}
+                <form method="POST" action="{{ url_for('cancel_booking', booking_id=b.id) }}">
+                    <button type="submit" class="btn red">Cancel</button>
+                </form>
+                {% else %}
+                <span class="muted">-</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p style="margin-top: 10px;"><a href="{{ url_for('history') }}" style="color:#8fdc8f;">View all my bookings &rarr;</a></p>
+    {% else %}
+    <p class="muted">You have not booked any turf yet. Choose a turf below to send a booking request.</p>
+    {% endif %}
+
+    <h2>Available Turfs</h2>
+    <div class="grid">
+        {% for turf in turfs %}
+        <div class="card turf-card">
+            <div class="card-photo" style="background-image: url('{{ turf_photo(turf) }}');"></div>
+            <h3>{{ turf.name }}</h3>
+            <p>Location: {{ turf.location }}</p>
+            <p>Price per Hour: ${{ turf.price_per_hour }}</p>
+            <a href="{{ url_for('book_turf', turf_id=turf.id) }}" class="btn">Book this Turf</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if turfs|length == 0 %}
+    <p class="muted">No turfs available right now. Please check back later.</p>
+    {% endif %}
+{% endblock %}

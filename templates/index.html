@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Community</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=2">
+</head>
+
+<body>
+    
+    <img class="bg" src="/static/turf-bg.jpg" alt="Background Image">
+
+    <!-- ----------Navigation Bar---------- -->
+
+    <header class="navbar">
+        <div class="container">
+
+            <div class="logo">
+                <h1 class="logo-1"><img src="/static/squadUp-logo.png" alt="Squad Up Logo"></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li>
+                    <a href="#">Services ▾</a>
+                    <ul class= dropdown>
+                        <li><a href="{{ url_for('login') }}">Turf Booking</a></li>
+                        <li><a href="{{ url_for('join_community') }}">Join Community</a></li>
+                        <li><a href="{{ url_for('create_community') }}">Create Community</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="{{ url_for('about') }}">About Us</a></li>
+                    <li><a href="{{ url_for('login') }}">Login / Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+        <hr>
+    </header>
+
+    <!-- ------------- Parallax Scrolling ------------- -->
+
+    <div class="containerParallax">
+        <!-- Left side for parallax text -->
+        <div class="left-text">
+            <section class="face front">
+                <h1>Welcome to the Sports Arena</h1><br></br>
+                <p>Explore exciting sports moments and captivating visuals.</p>
+            </section>
+            <section class="face top">
+                <h1>Dynamic Action</h1><br></br>
+                <p>Catch every move, every play, and every victory.</p>
+            </section>
+            <section class="face back">
+                <h1>Unleashing Talent</h1><br></br>
+                <p>Be part of the community that celebrates athletes.</p>
+            </section>
+            <section class="face bottom">
+                <h1>Squad Up!!</h1><br></br>
+                <p>Book turfs. Find teammates. Play more.</p>
+            </section>
+        </div>
+
+        <!-- Right side for parallax collage -->
+        <div class="right-parallax">
+            <img src="/static/1.png" alt="Image 1" class="image image1">
+            <img src="/static/3.png" alt="Image 2" class="image image2">
+        
+            <div class="search">
+                <input type="text" placeholder="Search">
+                <button>Go</button>
+            </div>
+        
+            <img src="/static/4.png" alt="Image 3" class="image image3">
+            <img src="/static/5.png" alt="Image 4" class="image image4">
+        </div>        
+    </div>
+
+<!-- ---------------------- Find Turf --------------------------- -->
+
+    <div class="find-turf">
+        <h1>Find Turfs Near You</h1>
+        <div class="scrollable-wrapper">
+            <button class="arrow left-arrow" disabled>&lt;</button> <!-- Left Arrow -->
+            <div class="turfs">
+                {% for turf in turfs %}
+                <div class="turf-card" style="background-image: url('{{ url_for('static', filename=turf_image(turf, turf.id - 1)) }}');">
+                    <div class="turf-info">
+                        <h3>{{ turf.name }}</h3>
+                        <p>&#128205; {{ turf.location }}</p>
+                        <p class="price">Rs.{{ turf.price_per_hour }} / hour</p>
+                        <a href="{{ url_for('book_turf', turf_id=turf.id) }}" class="book-now">Book Now</a>
+                    </div>
+                </div>
+                {% else %}
+                {% for sport, img in [('Football', '3.png'), ('Cricket', '1.png'), ('Basketball', '5.png'), ('Tennis', 'tennis.png'), ('Football', '4.png'), ('Multi-sport', 'image2.png')] %}
+                <div class="turf-card" style="background-image: url('{{ url_for('static', filename=img) }}');">
+                    <div class="turf-info">
+                        <h3>{{ sport }} Turfs</h3>
+                        <p>Coming soon near you</p>
+                        <a href="{{ url_for('register') }}" class="book-now">Sign Up</a>
+                    </div>
+                </div>
+                {% endfor %}
+                {% endfor %}
+            </div>
+            <button class="arrow right-arrow">&gt;</button> <!-- Right Arrow -->
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

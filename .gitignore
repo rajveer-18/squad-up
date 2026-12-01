@@ -1,0 +1,20 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local database (created by seed.py / app.py)
+instance/
+*.db
+
+# Generated test output
+automation/report.html
+automation/screenshots/
+junit_jacoco/target/
+junit_jacoco/lib/
+
+# Archives and OS files
+*.zip
+.DS_Store
+Thumbs.db

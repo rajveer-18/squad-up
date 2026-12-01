@@ -1,0 +1,16 @@
+{% extends 'base_portal.html' %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+    <h1>Notifications</h1>
+    {% if items %}
+    <form method="POST" style="margin-bottom: 14px;"><button type="submit" class="btn">Mark all as read</button></form>
+    {% for n in items %}
+    <div class="card dark" style="margin-bottom: 10px; {% if not n.is_read %}border-left-color: #ff9800;{% endif %}">
+        <p>{{ n.text }}</p>
+        <small class="muted">{{ n.created_at.strftime('%d %b %Y, %I:%M %p') }}{% if not n.is_read %} | New{% endif %}</small>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="muted">No notifications yet.</p>
+    {% endif %}
+{% endblock %}

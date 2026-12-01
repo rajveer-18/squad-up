@@ -1,0 +1,35 @@
+{% extends 'base_portal.html' %}
+{% block title %}My Communities{% endblock %}
+{% block content %}
+    <h1>My Communities</h1>
+
+    <h2>Your Created Communities</h2>
+    {% for c in created %}
+    <div class="card dark" style="margin-bottom: 14px;">
+        <h3>{{ c.name }}</h3>
+        <p>Sport: {{ c.sport }}</p>
+        <p>Members: {{ c.members|length }} / {{ c.max_players }}</p>
+        <p>Location: {{ c.location or '-' }}</p>
+        <a href="{{ url_for('community_detail', community_id=c.id) }}" class="btn">Open</a>
+    </div>
+    {% else %}
+    <p class="muted">You have not created any community yet.</p>
+    {% endfor %}
+
+    <h2>Communities You Joined</h2>
+    {% for c in joined %}
+    <div class="card dark" style="margin-bottom: 14px;">
+        <h3>{{ c.name }}</h3>
+        <p>Sport: {{ c.sport }}</p>
+        <p>Members: {{ c.members|length }} / {{ c.max_players }}</p>
+        <div class="row">
+            <a href="{{ url_for('community_detail', community_id=c.id) }}" class="btn">Open</a>
+            <form method="POST" action="{{ url_for('leave_community', community_id=c.id) }}">
+                <button type="submit" class="btn red">Leave</button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <p class="muted">You have not joined any community yet.</p>
+    {% endfor %}
+{% endblock %}

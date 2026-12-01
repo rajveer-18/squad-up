@@ -1,0 +1,37 @@
+{% extends 'base_portal.html' %}
+{% block title %}Join Community{% endblock %}
+{% block content %}
+    <h1>Join a Community</h1>
+    <div class="row" style="justify-content: space-between;">
+        <form method="GET" class="searchbar">
+            <input type="text" name="q" id="community-search" value="{{ q }}" placeholder="Search by team name or sport...">
+            <button type="submit" class="btn">Search</button>
+        </form>
+        <a href="{{ url_for('create_community') }}" class="btn" id="create-community-btn">Create Community</a>
+    </div>
+
+    {% if communities %}
+    <div class="grid">
+        {% for c in communities %}
+        <div class="card community-card">
+            <h3>{{ c.name }}</h3>
+            <p><b>Sport:</b> {{ c.sport }}</p>
+            <p><b>Players:</b> {{ c.members|length }} / {{ c.max_players }}</p>
+            {% if c.location %}<p><b>Location:</b> {{ c.location }}</p>{% endif %}
+            {% if c.id in joined_ids %}
+                <a href="{{ url_for('community_detail', community_id=c.id) }}" class="btn green">Joined - Open</a>
+            {% elif c.members|length >= c.max_players %}
+                <button class="btn" disabled>Full</button>
+            {% else %}
+                <form method="POST">
+                    <input type="hidden" name="community_id" value="{{ c.id }}">
+                    <button type="submit" class="btn">Join</button>
+                </form>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">No communities found{% if q %} for "{{ q }}"{% endif %}.</p>
+    {% endif %}
+{% endblock %}

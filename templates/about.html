@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Squad Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/portal.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='squadUp-logo.png') }}" alt="Squad Up Logo"></a>
+        <span class="user"><a href="{{ url_for('login') }}" class="btn">Login / Sign Up</a></span>
+    </header>
+    <main class="content" style="max-width: 900px; margin: 0 auto;">
+        <h1>About Squad Up</h1>
+        <p style="margin: 12px 0;">Squad Up is a sports turf booking and community engagement platform. Players can find and book
+           turfs, join or create sports communities and chat with teammates. Turf owners can list their turfs and
+           manage time slots.</p>
+        <h2>What you can do</h2>
+        <div class="grid">
+            <div class="card dark"><h3>Book Turfs</h3><p>Browse turfs and book free one-hour slots.</p></div>
+            <div class="card dark"><h3>Find Teammates</h3><p>Join or create communities for your sport.</p></div>
+            <div class="card dark"><h3>Manage Turfs</h3><p>Owners can add turfs and block or unblock slots.</p></div>
+        </div>
+        <h2>Team</h2>
+        <p>Second Year Minor Project, School of Computer Engineering, MIT Academy of Engineering, Alandi (D), Pune.</p>
+        <p class="muted">Rajveer Patil, Om Kolte, Jagdeep Singh | Guide: Mr. Rahul Adhao</p>
+    </main>
+</body>
+</html>
